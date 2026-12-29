@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google and LinkedIn previews show these lines. Update them by hand if your focus changes. -->
-<title>Mohit Saraswat | Urban policy and street design</title>
-<meta name="description" content="Master’s student at TISS Mumbai. Projects in street design, air quality and GIS. Looking for an internship in urban planning or ESG.">
-<meta property="og:title" content="Mohit Saraswat | Urban policy and street design">
-<meta property="og:description" content="Master’s student at TISS Mumbai. Projects in street design, air quality and GIS. Looking for an internship in urban planning or ESG.">
+<!-- Google, WhatsApp and LinkedIn previews show these lines. Update them by hand if your focus changes. -->
+<title>Mohit Saraswat | Urban policy, planning and GIS</title>
+<meta name="description" content="Master’s student in Urban Policy and Governance at TISS Mumbai. Projects in GIS, air quality and street design. Looking for an internship in urban planning or ESG.">
+<meta property="og:title" content="Mohit Saraswat | Urban policy, planning and GIS">
+<meta property="og:description" content="Master’s student at TISS Mumbai. Projects in GIS, air quality and street design. Looking for an internship in urban planning or ESG.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#11171b">
+<meta property="og:url" content="https://mohitsaraswat33.github.io/">
+<meta property="og:image" content="https://mohitsaraswat33.github.io/files/city-share.jpg">
+<meta name="theme-color" content="#e8eae7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<picture id="poster" aria-hidden="true"><source media="(max-width: 819px)" srcset="files/city-phone.jpg"><img src="files/city-wide.jpg" alt=""></picture>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="labels" aria-hidden="true"></div>
 <p id="todo" hidden></p>
@@ -26,6 +29,8 @@
   <nav id="nav" aria-label="Main"></nav>
 </header>
 <main id="main"></main>
+<div id="legend" aria-hidden="true"><b></b><i></i><p><span>0</span><span>61</span></p></div>
+<div id="sheet" aria-hidden="true"><svg id="north" viewBox="0 0 24 24"><path d="M12 2 6.500 21 12 17.500 17.500 21z"/></svg><span id="scale"></span></div>
 <button id="motion" type="button" hidden>Pause motion</button>
 <noscript><p>This page needs JavaScript to show its content.</p></noscript>
 <script src="content.js"></script>
