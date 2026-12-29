@@ -13,11 +13,11 @@ a{color:var(--rust);text-underline-offset:.2em}
 ::selection{background:var(--rust);color:#fff}
 .skip{position:absolute;left:-999px;background:#fff;color:#000;padding:12px;z-index:9}.skip:focus{left:8px;top:8px}
 
-#poster,#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
+#poster,#scene{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:block}
 #poster{z-index:-3}#poster img{width:100%;height:100%;object-fit:cover;display:block}
 #scene{z-index:-2;opacity:0;transition:opacity 1.2s}
 .ready #scene{opacity:1}
-#labels{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#labels{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;pointer-events:none}
 #labels span{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;padding-bottom:30px;font-size:15px;line-height:1.2;white-space:nowrap}
 #labels span::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:28px;background:var(--ink)}
 #labels b{display:block;font-weight:600;padding:4px 9px;background:var(--paper);color:var(--ink)}
@@ -43,7 +43,7 @@ nav a:hover{color:var(--rust);text-decoration:underline}
 
 .view{min-height:100vh;min-height:100svh;padding:88px var(--side);display:flex;align-items:center}
 .view.step{min-height:140vh}
-.hero{min-height:calc(100svh - 56px);padding:0;flex-direction:column;align-items:stretch;justify-content:space-between}
+.hero{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);padding:0;flex-direction:column;align-items:stretch;justify-content:space-between}
 .name{padding:clamp(20px,4.5vh,52px) var(--side) 0;font-size:clamp(52px,9.2vw,148px);font-weight:700;letter-spacing:-.045em;line-height:.92;color:var(--ink)}
 .block{display:grid;grid-template-columns:auto minmax(170px,.8fr) minmax(300px,2fr) auto;gap:20px clamp(20px,3vw,48px);align-items:center;padding:20px var(--side) 22px;background:var(--paper);border-top:3px solid var(--ink)}
 .photo{display:block;width:104px;height:104px;object-fit:cover}
@@ -61,15 +61,15 @@ nav a:hover{color:var(--rust);text-decoration:underline}
 .when,.org{color:var(--soft)}
 
 .projects{position:relative}
-.stage{position:sticky;top:56px;height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:26px 0 22px}
+.stage{position:sticky;top:56px;height:calc(100vh - 56px);height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:26px 0 22px}
 .stage h2{position:relative;background:var(--paper);padding:8px 18px 10px;border-top:3px solid var(--ink)}
 .ring{position:relative;flex:1;width:100%;perspective:1500px;perspective-origin:50% 30%;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;user-select:none}
 .ring.held{cursor:grabbing}
-.card{position:absolute;left:50%;top:51%;width:min(440px,34vw,calc((100svh - 280px)*1.05));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);text-decoration:none;border:1px solid #aab3af;will-change:transform}
+.card{position:absolute;left:50%;top:51%;width:min(440px,34vw,calc((100vh - 280px)*1.05));width:min(440px,34vw,calc((100svh - 280px)*1.05));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);text-decoration:none;border:1px solid #aab3af;will-change:transform}
 .stage::before{content:"";position:absolute;left:50%;bottom:62px;width:calc(var(--r,400px)*2.3);height:calc(var(--r,400px)*.52);transform:translateX(-50%);border:2px solid var(--ink);border-radius:50%;background:#f4f5f299}
 .stage>*{z-index:1}
 .projects.row .stage::before,.projects.list .stage::before{display:none}
-.card::after{content:"";position:absolute;inset:0;background:#cdd4d1;opacity:var(--dim,0);pointer-events:none}
+.card::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:#cdd4d1;opacity:var(--dim,0);pointer-events:none}
 .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;pointer-events:none;background:#d9ddda}
 .face{display:grid;gap:4px;padding:16px 20px 18px;border-top:3px solid var(--ink);position:relative;z-index:1}
 .card.front .face{border-top-color:var(--rust)}
@@ -135,3 +135,5 @@ figcaption{font-size:15px;color:var(--soft);margin-top:6px}
 @media(max-height:760px) and (min-width:820px){.name{font-size:clamp(48px,7.5vw,104px)}.photo{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scene,#labels span,#legend{transition:none}}
 @media print{#scene,#poster,#labels,.bar,#motion,#sheet,#legend,.projects{display:none}.view,.view.step{min-height:0;padding-block:16px}.solid,.panel{background:none}}
+/* Older phones that do not know aspect-ratio */
+@supports not (aspect-ratio:1){.card img{height:220px}.card.plain{min-height:280px}}

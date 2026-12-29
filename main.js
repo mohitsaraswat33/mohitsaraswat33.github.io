@@ -1,6 +1,8 @@
 /* Builds the page from content.js. You should not need to edit this file. The 3D model is in scene.js. */
 {
   const $ = id => document.getElementById(id);
+  // If an old browser cannot run the 3D file, show the still picture version instead.
+  addEventListener("error", e => { const c = document.documentElement.classList; if (/scene\.js/.test(e.filename || "") && !c.contains("ready")) c.add("flat"); });
   // Preview = on your own computer. Add ?live to the address to see what visitors will see.
   const preview = ["", "localhost", "127.0.0.1"].includes(location.hostname) && !new URLSearchParams(location.search).has("live");
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 819px)");
@@ -129,8 +131,8 @@
     };
     const mode = () => {
       s.classList.toggle("row", phone.matches && !calm.matches); s.classList.toggle("list", calm.matches);
-      s.style.height = row() ? "" : `calc(100svh + ${(N - 1) * 70}vh)`;
-      marks.forEach((m, i) => { m.style.top = row() ? "50%" : `calc(50svh + ${i * 70}vh)`; m.hidden = row() && i > 0; });
+      s.style.height = row() ? "" : `calc(100vh + ${(N - 1) * 70}vh)`; if (!row()) s.style.height = `calc(100svh + ${(N - 1) * 70}vh)`;
+      marks.forEach((m, i) => { m.style.top = row() ? "50%" : `calc(50vh + ${i * 70}vh)`; if (!row()) m.style.top = `calc(50svh + ${i * 70}vh)`; m.hidden = row() && i > 0; });
       if (row()) { cards.forEach(c => { c.style.transform = c.style.zIndex = ""; c.style.setProperty("--dim", 0); c.classList.add("front"); }); front(0); } else wake();
       document.dispatchEvent(new Event("ringchange"));
     };
