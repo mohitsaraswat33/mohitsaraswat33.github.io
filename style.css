@@ -17,17 +17,21 @@ a{color:var(--rust);text-underline-offset:.2em}
 #poster{z-index:-3}#poster img{width:100%;height:100%;object-fit:cover;display:block}
 #scene{z-index:-2;opacity:0;transition:opacity 1.2s}
 .ready #scene{opacity:1}
+/* Soft background behind text. main.js takes the class off for the ward map, which must stay sharp. */
+#scene{transition:opacity 1.2s,filter .5s}
+.soft #scene,.soft #poster{filter:blur(2.5px);transform:scale(1.015)}
 #labels{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;pointer-events:none}
 #labels span{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;padding-bottom:30px;font-size:15px;line-height:1.2;white-space:nowrap}
 #labels span::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:28px;background:var(--ink)}
 #labels b{display:block;font-weight:600;padding:4px 9px;background:var(--paper);color:var(--ink)}
 #labels .on{opacity:1}
+.soft #labels{opacity:0}
 #todo{position:relative;z-index:6;padding:8px 20px;background:#ffd166;color:#10161a;font-size:14px;text-align:center}
 #motion{position:fixed;right:16px;top:72px;z-index:6;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:600 14px "Hanken Grotesk","Segoe UI",sans-serif;cursor:pointer}
 #motion.away{visibility:hidden}
 #motion:hover{border-color:var(--ink)}
 #sheet{position:fixed;right:16px;bottom:16px;z-index:-1;height:44px;display:flex;align-items:center;gap:16px;padding:0 14px;background:var(--paper);font-size:13px;font-weight:600;opacity:0;transition:opacity .6s}
-.ready #sheet{opacity:1}
+.ready #sheet{opacity:1}.soft #sheet{opacity:0}
 #north{width:22px;height:22px;fill:var(--ink)}
 #scale{display:block;border-bottom:2px solid var(--ink);text-align:center;line-height:1.4;min-width:20px}
 #legend{position:fixed;right:16px;bottom:76px;z-index:-1;width:226px;padding:12px 14px;background:var(--paper);font-size:14px;opacity:0;transition:opacity .4s}
@@ -44,17 +48,19 @@ nav a:hover{color:var(--rust);text-decoration:underline}
 .view{min-height:100vh;min-height:100svh;padding:88px var(--side);display:flex;align-items:center}
 .view.step{min-height:140vh}
 .hero{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);padding:0;flex-direction:column;align-items:stretch;justify-content:space-between}
-.name{padding:clamp(20px,4.5vh,52px) var(--side) 0;font-size:clamp(52px,9.2vw,148px);font-weight:700;letter-spacing:-.045em;line-height:.92;color:var(--ink)}
-.block{display:grid;grid-template-columns:auto minmax(170px,.8fr) minmax(300px,2fr) auto;gap:20px clamp(20px,3vw,48px);align-items:center;padding:20px var(--side) 22px;background:var(--paper);border-top:3px solid var(--ink)}
-.photo{display:block;width:104px;height:104px;object-fit:cover}
-.role{font-size:21px;font-weight:700;line-height:1.25}
+.name{padding:68px var(--side) 0;font-size:clamp(64px,13vw,196px);font-weight:700;letter-spacing:-.045em;line-height:.92;color:var(--ink)}
+.block{display:grid;grid-template-columns:auto minmax(200px,.8fr) minmax(320px,2.2fr) auto;gap:20px clamp(20px,3vw,48px);align-items:center;padding:20px var(--side) 22px;background:var(--paper);border-top:3px solid var(--ink)}
+.photo{display:block;width:140px;height:140px;object-fit:cover}
+.role{font-size:28px;font-weight:700;line-height:1.18}.role+p{font-size:19px}
 .who p+p{color:var(--soft)}
-.intro{max-width:44em}
+.intro{max-width:44em;font-size:22px;line-height:1.45}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);background:var(--paper);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 .btn:hover{background:var(--ink);color:#fff}
 .btn.main{background:var(--rust);border-color:var(--rust);color:#fff}.btn.main:hover{background:#85381f;border-color:#85381f}
 .panel{width:min(460px,100%);padding:28px 30px 30px;background:var(--paper);border-top:3px solid var(--ink);display:grid;gap:14px}
+#about .panel,#contact .panel{width:min(720px,100%);padding:36px 42px 40px;gap:18px;font-size:21px;line-height:1.55}
+#about h2,#contact h2{font-size:clamp(40px,4.4vw,60px)}
 .title{display:grid;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .title h2{font-size:30px}
 .panel h3{font-size:23px;color:var(--rust)}
@@ -123,17 +129,19 @@ figcaption{font-size:15px;color:var(--soft);margin-top:6px}
 @media(max-width:819px){
   .view:not(.hero){align-items:flex-end;padding-block:84px 76px}
   .view.step{min-height:150vh}
-  .name{padding-top:64px;font-size:clamp(50px,17vw,92px)}
+  .name{padding-top:66px;font-size:13.5vw}
   .block{grid-template-columns:auto 1fr;gap:14px 16px;padding-block:16px 32px}
-  .photo{width:72px;height:72px}.role{font-size:19px;line-height:1.2}
-  .block .actions{grid-column:1/-1}.intro{font-size:16px;line-height:1.5}
+  .photo{width:92px;height:92px}.role{font-size:24px;line-height:1.18}.role+p{font-size:18px}
+  .block .actions{grid-column:1/-1}.intro{font-size:19px;line-height:1.5}
   .panel{padding:20px 20px 22px;gap:10px}.title h2{font-size:25px}.panel h3{font-size:20px}
+  #about .panel,#contact .panel{padding:24px 22px 26px;font-size:18.5px;gap:14px}
   #labels span{font-size:14px}#motion{position:absolute;top:66px;right:12px;min-height:40px;padding:6px 11px;font-size:13px}#sheet{right:auto;left:12px;top:66px;bottom:auto;height:40px;gap:10px;padding:0 11px}#legend{display:none}
   .count{min-width:0;flex:1}.turn{width:100%;max-width:100%}
   dl,.bring,.images,.projects.list .ring{grid-template-columns:minmax(0,1fr)}dl{gap:2px}dd{margin-bottom:10px}.bring dt{padding-bottom:0}.bring dd{border:0;padding-top:4px;margin:0}
 }
-@media(max-height:760px) and (min-width:820px){.name{font-size:clamp(48px,7.5vw,104px)}.photo{width:84px;height:84px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scene,#labels span,#legend{transition:none}}
+@media(max-width:560px){.name{font-size:22vw}}
+@media(max-height:760px) and (min-width:820px){.name{font-size:min(13vw,26vh)}.photo{width:116px;height:116px}.role{font-size:25px}.intro{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scene,#labels span,#legend,#sheet{transition:none}}
 @media print{#scene,#poster,#labels,.bar,#motion,#sheet,#legend,.projects{display:none}.view,.view.step{min-height:0;padding-block:16px}.solid,.panel{background:none}}
 /* Older phones that do not know aspect-ratio */
 @supports not (aspect-ratio:1){.card img{height:220px}.card.plain{min-height:280px}}
