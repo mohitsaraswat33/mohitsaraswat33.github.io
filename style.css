@@ -17,21 +17,17 @@ a{color:var(--rust);text-underline-offset:.2em}
 #poster{z-index:-3}#poster img{width:100%;height:100%;object-fit:cover;display:block}
 #scene{z-index:-2;opacity:0;transition:opacity 1.2s}
 .ready #scene{opacity:1}
-/* Soft background behind text. main.js takes the class off for the ward map, which must stay sharp. */
-#scene{transition:opacity 1.2s,filter .5s}
-.soft #scene,.soft #poster{filter:blur(2.5px);transform:scale(1.015)}
 #labels{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;pointer-events:none}
 #labels span{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;padding-bottom:30px;font-size:15px;line-height:1.2;white-space:nowrap}
 #labels span::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:28px;background:var(--ink)}
 #labels b{display:block;font-weight:600;padding:4px 9px;background:var(--paper);color:var(--ink)}
 #labels .on{opacity:1}
-.soft #labels{opacity:0}
 #todo{position:relative;z-index:6;padding:8px 20px;background:#ffd166;color:#10161a;font-size:14px;text-align:center}
 #motion{position:fixed;right:16px;top:72px;z-index:6;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:600 14px "Hanken Grotesk","Segoe UI",sans-serif;cursor:pointer}
 #motion.away{visibility:hidden}
 #motion:hover{border-color:var(--ink)}
 #sheet{position:fixed;right:16px;bottom:16px;z-index:-1;height:44px;display:flex;align-items:center;gap:16px;padding:0 14px;background:var(--paper);font-size:13px;font-weight:600;opacity:0;transition:opacity .6s}
-.ready #sheet{opacity:1}.soft #sheet{opacity:0}
+.ready #sheet{opacity:1}
 #north{width:22px;height:22px;fill:var(--ink)}
 #scale{display:block;border-bottom:2px solid var(--ink);text-align:center;line-height:1.4;min-width:20px}
 #legend{position:fixed;right:16px;bottom:76px;z-index:-1;width:226px;padding:12px 14px;background:var(--paper);font-size:14px;opacity:0;transition:opacity .4s}

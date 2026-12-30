@@ -181,14 +181,6 @@
   const lg = $("legend").querySelector("b"), name = () => { lg.textContent = $("legend").dataset.pri === "1" ? "Priority score" : "Burning score"; };
   new MutationObserver(name).observe($("legend"), { attributes: true, attributeFilter: ["data-pri"] }); name();
 
-  // Blur the city behind text. Keep it sharp while a ward map finding is on screen.
-  const maps = [...document.querySelectorAll(".view.step")];
-  const soften = () => {
-    const mid = innerHeight / 2;
-    document.documentElement.classList.toggle("soft", !maps.some(m => { const r = m.getBoundingClientRect(); return r.top < mid && r.bottom > mid; }));
-  };
-  addEventListener("scroll", soften, { passive: true }); addEventListener("resize", soften); soften();
-
   const left = (JSON.stringify(SITE).match(/"TODO/g) || []).length;
   if (preview && left) { $("todo").hidden = false; $("todo").textContent = `Preview: ${left} items still need your details in content.js. Visitors will not see them.`; }
 }

@@ -39,7 +39,7 @@ const SITE = {
     closing: "The same approach fits ESG work: collect reliable data, measure the impact on people and the environment, and report it honestly.",
   },
 
-  mapNote: "About this 3D model: 86,569 building outlines and vegetation are mapped, not invented. Most building heights are estimates. Windows, wall colours and rooftop details are illustrative. Prepared with AI support. Sources: OpenStreetMap contributors (ODbL), Google Open Buildings and Open Buildings 2.5D Temporal (CC BY 4.0), Microsoft building footprints (ODbL), DataMeet ward boundaries (CC BY-SA 2.5 India). Contains modified Copernicus Sentinel data 2026.",
+  mapNote: "About this 3D model: 86,569 building outlines and vegetation are mapped, not invented. Most building heights are estimates. Road lines are mapped. Road widths and markings, windows, wall colours, rooftops and sky are illustrative. Prepared with AI support. Sources: OpenStreetMap contributors (ODbL), Google Open Buildings and Open Buildings 2.5D Temporal (CC BY 4.0), Microsoft building footprints (ODbL), DataMeet ward boundaries (CC BY-SA 2.5 India). Contains modified Copernicus Sentinel data 2026.",
 
   // The first project is told on the 3D map. All of them appear in the circular view.
   projects: [
